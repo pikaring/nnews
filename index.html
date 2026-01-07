@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>NNEWS Config</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: sans-serif; padding: 20px; background: #222; color: #fff; }
+    h1 { margin-top: 0; }
+    select, button { width: 100%; padding: 10px; margin-top: 10px; font-size: 16px; border-radius: 5px; }
+    button { background: #ff4700; color: white; border: none; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>News Settings</h1>
+  <p>Select Language:</p>
+  <select id="lang_select">
+    <option value="ja">Japanese (日本語)</option>
+    <option value="en">English</option>
+  </select>
+
+  <button id="save_button">Save</button>
+
+  <script>
+    // 保存ボタンを押した時の処理
+    document.getElementById('save_button').addEventListener('click', function() {
+      var lang = document.getElementById('lang_select').value;
+      
+      // 設定データをJSONにする
+      var configData = {
+        "language": lang
+      };
+
+      // Pebbleアプリに戻るURLを作成 (pebblejs://close#...)
+      var return_to = getQueryParam('return_to', 'pebblejs://close#');
+      var location = return_to + encodeURIComponent(JSON.stringify(configData));
+      
+      document.location = location;
+    });
+
+    // URLパラメータ取得用ヘルパー
+    function getQueryParam(variable, defaultValue) {
+      var query = location.search.substring(1);
+      var vars = query.split('&');
+      for (var i = 0; i < vars.length; i++) {
+        var pair = vars[i].split('=');
+        if (pair[0] === variable) {
+          return decodeURIComponent(pair[1]);
+        }
+      }
+      return defaultValue || false;
+    }
+  </script>
+</body>
+</html>
